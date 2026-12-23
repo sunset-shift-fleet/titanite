@@ -80,14 +80,8 @@
     <!-- netty 4.0.23 SelfSignedCertificate: JDK-internal generator breaks on 17, falls back to BouncyCastle -->
     <dependency>
       <groupId>org.bouncycastle</groupId>
-      <artifactId>bcpkix-jdk15on</artifactId>
-      <version>1.70</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.bouncycastle</groupId>
-      <artifactId>bcprov-jdk15on</artifactId>
-      <version>1.70</version>
+      <artifactId>bcpkix-jdk18on</artifactId>
+      <version>1.78.1</version>
       <scope>test</scope>
     </dependency>
     <dependency>
