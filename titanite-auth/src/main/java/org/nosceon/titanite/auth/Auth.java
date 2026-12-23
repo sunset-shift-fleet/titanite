@@ -58,7 +58,7 @@ public final class Auth {
             if (authentication == null) {
                 return unauthorizedHandler(request).apply(request);
             }
-            else if (authentication instanceof HasRoles && ((HasRoles) authentication).getRoles().contains(role)) {
+            else if (authentication instanceof HasRoles roles && roles.getRoles().contains(role)) {
                 return handler.apply(request);
             }
             else {
@@ -78,8 +78,8 @@ public final class Auth {
                 if (authentication == null) {
                     return unauthorizedHandler(request).apply(request);
                 }
-                else if (authentication instanceof HasRoles) {
-                    List<String> actualRoles = ((HasRoles) authentication).getRoles();
+                else if (authentication instanceof HasRoles roles) {
+                    List<String> actualRoles = roles.getRoles();
                     if (actualRoles.stream().filter(expectedRoles::contains).findAny().isPresent()) {
                         return handler.apply(request);
                     }

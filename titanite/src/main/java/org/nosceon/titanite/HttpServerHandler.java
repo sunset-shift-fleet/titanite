@@ -72,13 +72,13 @@ final class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
 
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, Object msg) throws Exception {
-        if (msg instanceof WebSocketFrame) {
-            websocketHandler.handleWebSocketFrame(ctx, (WebSocketFrame) msg);
+        if (msg instanceof WebSocketFrame frame) {
+            websocketHandler.handleWebSocketFrame(ctx, frame);
             return;
         }
 
-        if (msg instanceof HttpRequest) {
-            if (is100ContinueExpected((HttpRequest) msg)) {
+        if (msg instanceof HttpRequest httpRequest) {
+            if (is100ContinueExpected(httpRequest)) {
                 ctx.writeAndFlush(CONTINUE).addListener(future -> {
                     if (!future.isSuccess()) {
                         ctx.fireExceptionCaught(future.cause());
@@ -86,15 +86,14 @@ final class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
                 });
             }
 
-            this.request = (HttpRequest) msg;
+            this.request = httpRequest;
             this.qsd = new QueryStringDecoder(request.getUri());
             this.routing = router.find(request.getMethod(), qsd.path());
             this.bodyParser = newBodyParser(routing, request);
             this.bodyParser.initialize(ctx, request);
         }
 
-        if (msg instanceof HttpContent) {
-            HttpContent chunk = (HttpContent) msg;
+        if (msg instanceof HttpContent chunk) {
 
             if (bodyParser != null) {
                 bodyParser.offer(chunk);
@@ -139,8 +138,8 @@ final class HttpServerHandler extends SimpleChannelInboundHandler<Object> {
                                     ex = lookupCause(ex);
                                 }
 
-                                if (ex instanceof HttpServerException) {
-                                    response = ((HttpServerException) ex).getResponse();
+                                if (ex instanceof HttpServerException exception) {
+                                    response = exception.getResponse();
 
                                     if (response.status() >= 500) {
                                         Titanite.LOG.error("error processing request", ex);

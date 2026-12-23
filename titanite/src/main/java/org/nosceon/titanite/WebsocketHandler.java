@@ -69,8 +69,8 @@ class WebsocketHandler {
             this.wsChannel.publish(toByteArray(frame.content()));
         }
 
-        else if (frame instanceof TextWebSocketFrame) {
-            this.wsChannel.publish(((TextWebSocketFrame) frame).text());
+        else if (frame instanceof TextWebSocketFrame socketFrame) {
+            this.wsChannel.publish(socketFrame.text());
         }
 
         else {
