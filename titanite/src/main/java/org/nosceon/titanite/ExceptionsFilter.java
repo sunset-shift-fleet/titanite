@@ -73,8 +73,8 @@ public final class ExceptionsFilter implements Filter {
             return function.apply(request, e);
         }
 
-        if (e instanceof HttpServerException) {
-            Response response = ((HttpServerException) e).getResponse();
+        if (e instanceof HttpServerException exception) {
+            Response response = exception.getResponse();
 
             if (response.status() >= 500) {
                 Titanite.LOG.error("error processing request", e);

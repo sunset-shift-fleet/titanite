@@ -29,12 +29,12 @@ public abstract class ViewRenderer {
     public abstract BodyWriter writer(String view, Object model);
 
     private String templateOf(Object o) {
-        if (o instanceof String) {
-            return (String) o;
+        if (o instanceof String string) {
+            return string;
         }
 
-        if (o instanceof View) {
-            return ((View) o).template;
+        if (o instanceof View view) {
+            return view.template;
         }
 
         View.Template template = o.getClass().getAnnotation(View.Template.class);
